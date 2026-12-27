@@ -1,5 +1,7 @@
 # Thirty completions of a finite spectrum in dimension three
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25695731.svg)](https://doi.org/10.5281/zenodo.25695731)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Read the paper](paper.pdf) · [Try the examples](VERIFY.md) · [TeX source](paper.tex) · [Sources](SOURCES.md) · [Licenses](LICENSE.md)
