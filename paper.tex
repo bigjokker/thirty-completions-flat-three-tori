@@ -1,0 +1,1657 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.36in,vmargin=1.08in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor,graphicx}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Thirty completions of a finite spectrum in dimension three},
+ pdfauthor={bigjokker},pdfsubject={Sharp counts for isolated inverse problems with and without volume},
+ pdfkeywords={flat tori, inverse spectral geometry, quadratic forms, spectral multiplicity, finite spectra},
+ pdflang={en-US},pdfdisplaydoctitle=true}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Thirty completions of a finite spectrum\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.32}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\opq}[1]{\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\titleblock}[1]{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \enspace$\cdot$\enspace 26 December 2026\par}
+\end{center}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sg}{\sigma}
+\newcommand{\rv}[1]{R_{#1}}
+\newcommand{\edgepicture}[6]{%
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(208,84)
+\small
+\color{ink}
+\put(44,42){\rotatebox{26.565}{\rule{67.082pt}{.55pt}}}\put(44,42){\rotatebox{-26.565}{\rule{67.082pt}{.55pt}}}
+\put(104,12){\rule{.55pt}{60pt}}
+\put(104,72){\rotatebox{-26.565}{\rule{67.082pt}{.55pt}}}\put(104,12){\rotatebox{26.565}{\rule{67.082pt}{.55pt}}}
+\put(44,42){\makebox(0,0){$\bullet$}}\put(164,42){\makebox(0,0){$\bullet$}}
+\put(104,72){\makebox(0,0){$\bullet$}}\put(104,12){\makebox(0,0){$\bullet$}}
+\put(34,42){\makebox(0,0){1}}\put(174,42){\makebox(0,0){4}}
+\put(104,81){\makebox(0,0){2}}\put(104,3){\makebox(0,0){3}}
+\color{accent}
+\put(69,66){\makebox(0,0){$#1$}}\put(96,51){\makebox(0,0){$#2$}}
+\put(141,18){\makebox(0,0){$#3$}}\put(64,16){\makebox(0,0){$#4$}}
+\put(144,67){\makebox(0,0){$#5$}}
+#6
+\end{picture}
+\end{center}}
+\begin{document}
+\titleblock{Thirty completions of a finite spectrum\\[3pt]in dimension three}
+\noindent
+A finite list of eigenvalues can leave infinitely many flat
+tori possible. How many \emph{isolated} answers can it leave?
+
+\begin{thm}\label{main}
+Prescribe the first $N$ positive Laplace eigenvalues of a
+flat three-torus, in nondecreasing order with multiplicities.
+There are at most thirty isolated isometry classes realizing
+the list. This holds with or without prescribed volume. Both
+bounds are sharp. Thirty first occurs at $N=11$
+without prescribed volume and $N=9$ with it.
+\end{thm}
+
+Here are two complete examples. Divide the eigenvalues by
+$4\pi^2$ and merge positions $1,2$ into one entry, then $3,4$,
+and so on.
+\begin{center}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Volume & Beginning of the list in pairs\\
+\midrule
+Unspecified & $10,11,12,13,14,15$\\
+One & $19/17,20/17,21/17,22/17,23/17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each example the thirty answers are the \emph{entire}
+solution set. For volume one, the eleventh positive
+eigenvalue takes thirty distinct values. In the first
+example two tori agree on twenty observations and separate
+at the twenty-first.
+
+\op{Why thirty}
+Five directions leave one unknown inner product.
+Fifteen orders give at most two isolated answers each.
+Sections~\ref{classification}--\ref{shortcheck} characterize
+the lists attaining thirty. Section~\ref{atlength} shows
+how the next pair can divide those answers at every
+eligible length.
+
+\pg
+\section{What the list records}\label{conventions}
+
+Let $\Lambda$ be a full lattice in $\R^3$. On the torus
+$\R^3/\Lambda$, the Fourier characters are indexed by the
+dual lattice $L=\Lambda^*$. The eigenvalue of the character
+indexed by $v$ is $4\pi^2\|v\|^2$. Isometry of the tori is
+equivalent to isometry of these frequency lattices
+\cite{NRR}. In a basis of $L$ let $G$ be the Gram matrix.
+Then the volume of the torus is $(\det G)^{-1/2}$.
+
+For $x\in\Z^3$ write $G[x]=x^tGx$ and $R_x=xx^t$. Regard
+$R_x$ as a linear functional on symmetric matrices by
+$G[x]=\tr(GR_x)$. We shall call it a row. The space of
+rows has dimension six.
+
+Each observation in \emph{pairs} is the square of a nonzero
+vector, counting $x,-x$ together. We include nonprimitive
+vectors. Equal values from different pairs are repeated.
+Knowing the first $N\ge1$ positive eigenvalues of a
+realizable list is equivalent to knowing the first
+\[
+                 m=\lceil N/2\rceil
+\]
+pair values. In particular, an odd final observation already
+forces its mate. Write $Y$ for the last observed value in
+pairs. All entries strictly below $Y$ are known, but there
+may be unreported copies of $Y$.
+
+\op{Isolation}
+We use the ordinary topology on positive definite Gram
+matrices modulo integral changes of basis. In any compact
+neighbourhood of a positive definite matrix only finitely
+many vectors can have square at most $Y+1$, by a uniform
+positive lower eigenvalue bound. Also only finitely many
+bases of a single lattice can give matrices there, since
+their diagonal entries are bounded. Thus any nonconstant
+small arc of solutions through a matrix precludes isolation
+of its class.
+
+\op{A continuous example}
+With just the first pair prescribed as $1/4$, even at
+volume one the frequency Grams
+\[
+              \diag(1/4,t,4/t),\qquad 1<t<2,
+\]
+give a continuum of different classes. The second successive
+square is $t$, an isometry invariant. Counting only isolated
+answers avoids counting such families as individual points.
+
+\pg
+\section{Seven directions suffice for the row spans}\label{cuts}
+
+Use an obtuse superbase $v_0,v_1,v_2,v_3$ of $L$. This
+means their sum is zero, any three form a basis, and distinct
+vectors have nonpositive inner product. We recall the
+three-dimensional reduction \cite{CS}. Start with any basis
+and minus its sum. If $\langle v_i,v_j\rangle>0$, negate
+$v_i$ and add its old value to the two vectors other than
+$v_i,v_j$. This preserves the sum and the basis condition,
+since three vectors including $v_i,v_j$ still give a basis
+and the new sum is zero. It decreases the sum of the four squares by
+$2\langle v_i,v_j\rangle$. Finiteness in bounded sets
+proves termination.
+
+Vectors have four integer coordinates modulo simultaneous
+translation. Their squares are
+\[
+ \left\|\sum_i x_i v_i\right\|^2
+     =\sum_{i<j}(-\langle v_i,v_j\rangle)(x_i-x_j)^2 .
+\]
+Reducing every $x_i$ to $0$ or $1$ modulo two weakly
+decreases every term. Up to sign there are seven nonzero
+such \emph{cuts}, one in each nonzero class modulo $2L$.
+They are the four singletons $v_i$ and the three pair sums
+$v_i+v_j$ up to complementation.
+
+\begin{lemma}\label{spans}
+At every threshold the cuts through that threshold span
+the rows of all vectors through it. Any six cut rows are
+independent.
+\end{lemma}
+\begin{proof}
+For a noncut $x$ use the cut $w$ of its parity, or zero
+in even parity. Both $(x\pm w)/2$ are integral and strictly
+shorter than $x$ by the triangle inequality, since $w\ne
+\pm x$ and $\|w\|\le\|x\|$. Induct on length using
+\[
+ R_x+R_w=2R_{(x+w)/2}+2R_{(x-w)/2}.
+\]
+A basis and its three pair sums give rank six. The sum of
+the four singleton rows equals the sum of the three
+pair-sum rows by expansion. This one relation uses all
+seven, proving independence of any six.
+\end{proof}
+
+\pg
+\section{Fifteen orders}\label{orders}
+
+Order the seven cuts by increasing square, putting
+singletons before pair sums in a tie. Break any remaining
+ties arbitrarily. By Lemma~\ref{spans} the first six are a
+greedy sequence of independent rows. At each step the next
+row has the least value outside the existing row span.
+We use the first five, even when some are unobserved.
+
+\begin{lemma}\label{five}
+After an integral choice of basis the first five cuts,
+as an unordered set of sign pairs, are
+$A,B,C,A+B,B+C$.
+There are fifteen orders of this set up to changes of basis.
+\end{lemma}
+\edgepicture{A}{B}{C}{A+B}{B+C}{}
+\begin{proof}
+The last two cuts cannot both be singletons $v_i,v_j$.
+Indeed $v_i+v_j$ has square at most the sum of the squares
+of the other two singletons, by complementation and
+obtuseness. By the row relation the other two pair sums
+then have combined square at least
+$\|v_i\|^2+\|v_j\|^2$. Yet both would have to come
+strictly before both omitted singletons.
+
+If a singleton and a pair sum are omitted, label these
+$v_0$ and $v_1+v_3$ and use $A=v_1$, $B=v_2$, $C=v_3$. If two pair sums are omitted, label the
+remaining one $v_1+v_2$. Use $A=-v_1$, $B=v_1+v_2$,
+$C=v_3$. Then $A+B=v_2$ and $B+C=-v_0$.
+
+The picture represents directions by differences along
+edges, with $A,B,C$ the consecutive differences from 1
+to 4. Among these five directions the only dependent triples are
+$\{A,B,A+B\}$ and $\{B,C,B+C\}$. A permutation from a basis
+change fixes their common member $B$, may exchange the
+triples and may swap the remaining members within either.
+These eight permutations all occur, generated by exchanging
+$A,C$ and replacing either by its negative minus $B$.
+The action on orders is free, giving $5!/8=15$.
+\end{proof}
+
+\pg
+\section{Recovering lengths from an order}\label{decoder}
+
+For a given completion put
+\[
+         s=\dim\operatorname{span}\{R_x:G[x]\le Y\}.
+\]
+This includes every unreported pair tied at $Y$. Fix one of
+the fifteen orders, placing the first five cuts in the same
+coordinates for all completions of this type.
+
+\op{Reading one more value}
+Suppose that the earlier rows and values are known. Let
+$W$ be the linear span of those rows. Every $R_x$ in $W$
+has known value. Subtract from the observed list strictly
+below $Y$ all pairs with $R_x\in W$ and value below $Y$,
+with multiplicities. This is a finite subtraction, the same
+for every completion with these earlier values.
+
+If an entry remains, its least value must be the next
+greedy value. If none remains, the next greedy value is
+$Y$ whenever the next row is within the first $s$. Thus two
+completions of the same type, with ranks $s,s'$, agree on
+the first $\min(5,s,s')$ specified rows. If both ranks are
+six they also agree on the least value outside the span of
+the five. The direction attaining it need not be the same.
+
+\op{Example of the subtraction}
+Suppose the first two rows correspond to $A,B$ of squares
+$1,3$. Their span consists of diagonal forms supported on
+those two coordinates, so the only vector rows in it come
+from multiples of $A$ and $B$. If $Y=6$ the subtraction
+removes $1,3,4$. A second copy of 4, if present, must be
+accounted for by a direction outside that span.
+
+\op{Why the rank matters}
+The affine space on which every through-$Y$ row of one
+completion keeps its value has dimension $6-s$. Locally,
+all its points give the observed list. Indeed the gap above
+$Y$ persists by the finiteness from
+Section~\ref{conventions}. This argument fixes more than
+was observed if there are hidden ties. It gives a
+\emph{piece} of the solution set, which is enough to
+disprove isolation if that piece contains a nonconstant arc.
+In particular, with volume unspecified an isolated answer
+must have $s=6$.
+
+\pg
+\section{At most two isolated answers per order}\label{bound}
+
+\op{Volume unspecified}
+By Section~\ref{decoder}, for rank six the five values are
+fixed and so is the least remaining value $L$ outside the
+row span. In the basis $A,B,C$ only $w=\langle A,C\rangle$
+is unknown. A vector $iA+jB+kC$ has row outside the span
+exactly when $ik\ne0$. Its square is then affine in $w$
+with nonzero slope $2ik$.
+
+All these squares must be at least $L$. Each comparison
+gives a half-line, so the intersection is an interval,
+possibly unbounded or a single point. At least one
+inequality is attained, hence only its endpoints can
+contribute. This bounds the total number of rank-six
+completions by two per order, even if some belong to
+continuous families.
+
+\op{Volume prescribed}
+If every isolated answer of this order has $s\ge5$, all
+share the five values. The prescribed determinant gives
+at most two points on the positive definite part of this
+line. Indeed
+$\log\det G$ is strictly concave there. Its second derivative
+in a nonzero symmetric direction $H$ is
+\[
+             -\tr\big((G^{-1/2}HG^{-1/2})^2\big)<0 .
+\]
+Three points of equal determinant on a line would put the
+middle value strictly above the chord of the outer two.
+The same two-point bound therefore applies to all
+completions of rank at least five, whether isolated or not.
+
+Otherwise take an isolated answer of smallest rank $s\le4$
+in the order. Its first $s$ rows span all its through-$Y$
+rows, since by Lemma~\ref{spans} the cuts through $Y$ span
+those rows, they come first in the order, and any $s$ of
+them are independent. By Section~\ref{decoder} every other isolated answer
+of this order belongs to the corresponding affine space.
+Its dimension is at least two. At the chosen answer,
+$\log\det$ restricted to this space has zero derivative, or
+the implicit function theorem would give an arc of solutions.
+Strict concavity makes this point the unique maximum, so
+there is no second isolated answer of this order.
+
+In either case the total number of isolated classes is at
+most $15\cdot2=30$.
+
+\pg
+\section{How short can a list of thirty answers be?}\label{least}
+
+\op{Without a volume constraint}
+Suppose $m\le5$. Two distinct isolated completions of the
+same order would have six independent rows through $Y$,
+the same first five values and sixth value $Y$. All
+rows outside the span of those five therefore cost at least $Y$
+at both ends of the segment joining their matrices.
+
+The entire segment remains positive definite. Values on
+the span stay fixed and all outside inequalities persist.
+In particular, the five cuts give at least $m$ pairs through
+$Y$ and all entries below $Y$ stay exactly the same. This
+contradicts isolation. Hence there are at most fifteen
+isolated answers when $m\le5$.
+
+\op{With prescribed volume}
+Suppose $m\le4$. If any order contains an isolated answer of
+rank at most four, Section~\ref{bound} bounds its contribution
+by one. There are at most $1+14\cdot2=29$ in total.
+
+Otherwise all isolated answers have rank at least five.
+Both the fourth and fifth cut of each must have value $Y$,
+since there are at most three observations strictly below
+$Y$. Consider the orders
+\[
+ \begin{array}{lllll}
+ A,& C,& A+B,& B,& B+C,\\
+ A,& C,& A+B,& B+C,& B .
+ \end{array}
+\]
+They represent different types since the symmetry group
+fixes $B$. But they contribute at most two answers
+\emph{together}. The first three values agree whenever
+both orders are realized, by the same subtraction, and
+the remaining two are $Y$. Thus these orders lead to the
+same determinant equation on a line. Again thirty cannot
+be reached.
+
+\op{Returning to multiplicities}
+The lower limits are therefore six pairs without a volume
+constraint and five with one. The first five pairs consume
+observations $1$ to $10$, so it takes observation $11$
+to start the sixth pair. Similarly observation $9$ starts
+the fifth. We next attain both and show
+that no uncounted continuous part is present.
+
+\pg
+\section{Six observations in pairs}\label{ordinary}
+
+\op{The six edges}
+On $\{x\in\Z^4:\sum x_i=0\}$ label the edges of the complete
+graph on four vertices by $\ell_{ij}$ and put
+\[
+       Q(x)=-\sum_{i<j}\ell_{ij}x_i x_j .
+\]
+Then $e_i-e_j$ has square $\ell_{ij}$. Call these six
+sign pairs the roots. With $S=\sum x_i^2$ and $p$ the sum
+of the positive coordinates, $p^2\le S$ by Cauchy--Schwarz.
+When all labels lie in $[l,h]$,
+\[
+            Q(x)\ge (h/2)S-(h-l)p^2 .
+\]
+Indeed the sum of the products across opposite signs is
+$-p^2$, and the sum of all products is $-S/2$.
+
+\op{Labels ten through fifteen}
+Take these six integers in any order. Then $Q\ge5S/2$.
+For $S=6$ the last bound is strict since $p^2\ne6$.
+The integer $S$ is even. For $S=4$ the pattern must be
+$(1,1,-1,-1)$ up to permutation. Its value is
+\[
+               75-2(\ell_{ij}+\ell_{kl})\ge17
+\]
+for the two opposite edges of like signs. Exactly the six
+roots occur through 15.
+
+Isometries must permute these six lines. The four dependent
+triples of lines are precisely the triangles, since any
+three edges without a cycle are independent. Two triangles
+intersect in an edge, so all induced permutations come
+from permutations of four vertices. The labels are distinct,
+giving $6!/24=30$ classes. The same permutation
+count for tetrahedral edges appears in \cite[Section~6]{WD}.
+
+\op{Completeness}
+In any lattice of minimum square $h_0$, a pair of square
+below $2h_0$ must be its parity cut. Otherwise the two
+nonzero midpoints in Lemma~\ref{spans} have combined square
+below $2h_0$. Here $15<2\cdot10$, so every completion has
+six independent rows. The bound of Section~\ref{bound}
+therefore counts all answers.
+
+\pg
+\section{Five observations at unit volume}\label{unit}
+
+Keep the same six edges, now named by their positions.
+Along the path $1,2,3,4$ take the three consecutive
+edges $a,b,c$, the two edges $13,24$ of labels $d,e$, and
+the end edge $14$ of label $z$.
+\edgepicture{a}{b}{c}{d}{e}{%
+\multiput(47,42)(3,0){39}{\rule{1.35pt}{.45pt}}
+\put(122,34){\makebox(0,0){$z$}}}
+In the integral basis of
+consecutive differences the Gram matrix is
+\[
+  G=\frac12\begin{pmatrix}
+        2a&d-a-b&z+b-d-e\\
+        d-a-b&2b&e-b-c\\
+        z+b-d-e&e-b-c&2c
+     \end{pmatrix}.
+\]
+Its squared edge lengths follow by evaluating on the basis,
+two consecutive sums and the full sum.
+
+Assign $19,20,21,22,23$ to $a,b,c,d,e$.
+We seek $24<z<27$ with $\det G=17^3$, so that dividing
+$G$ by $17$ gives volume one. In that interval
+$Q\ge11S/2$ by Section~\ref{ordinary}, and for $S=4$ the
+bound is $105+z-2(23+z)>32$. Thus no other pairs enter
+before the six roots. Since $23<2\cdot19$, every possible
+completion has rank at least five through the observed level,
+so there are at most thirty answers in total.
+
+\op{Choosing the orders}
+Choose the label $b$ opposite the unknown edge. By permuting
+the two ends of each of these opposite edges we may put
+the smallest remaining known label at $a$. Assign the other
+three freely to $d,c,e$. This gives $5\cdot6=30$ trials.
+For each one compute
+\[
+       f(z)=4(17^3-\det G)=bz^2-Lz+H.
+\]
+The next page verifies thirty different roots in the
+desired interval. Distinct sixth entries already prove
+inequivalence. Together with Sections~\ref{bound}
+and~\ref{least} this proves Theorem~\ref{main}.
+
+\pg
+\subsection*{A table of thirty quadratic equations}
+
+Within each row fix $b,d$ and take $a$ as above. Use the
+two remaining labels as $c,e$ in the order indicated. The
+discriminant $\Delta=L^2-4bH$ is the same for these two
+choices. The last column gives $j$ with
+$j^2<\Delta<(j+1)^2$.
+
+\begin{center}
+\linespread{1.19}\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{$c<e$} & \multicolumn{2}{c}{$c>e$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$b$ & $d$ & $L$ & $H$ & $L$ & $H$ & $\Delta$ & $j$\\
+\midrule
+19 & 21 & 1274 & 19795 & 1272 & 19728 & 118656 & 344 \\
+19 & 22 & 1277 & 19939 & 1269 & 19671 & 115365 & 339 \\
+19 & 23 & 1276 & 19920 & 1270 & 19719 & 114256 & 338 \\
+\midrule
+20 & 21 & 1302 & 19927 & 1298 & 19797 & 101044 & 317 \\
+20 & 22 & 1306 & 20107 & 1294 & 19717 & 97076 & 311 \\
+20 & 23 & 1304 & 20067 & 1296 & 19807 & 95056 & 308 \\
+\midrule
+21 & 20 & 1324 & 19904 & 1322 & 19841 & 81040 & 284 \\
+21 & 22 & 1332 & 20240 & 1314 & 19673 & 74064 & 272 \\
+21 & 23 & 1331 & 20219 & 1315 & 19715 & 73165 & 270 \\
+\midrule
+22 & 20 & 1344 & 19923 & 1340 & 19801 & 53112 & 230 \\
+22 & 21 & 1348 & 20079 & 1336 & 19713 & 50152 & 223 \\
+22 & 23 & 1346 & 20035 & 1338 & 19791 & 48636 & 220 \\
+\midrule
+23 & 20 & 1358 & 19803 & 1356 & 19744 & 22288 & 149 \\
+23 & 21 & 1361 & 19911 & 1353 & 19675 & 20509 & 143 \\
+23 & 22 & 1360 & 19888 & 1354 & 19711 & 19904 & 141 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries follow from $H=f(0)$ and $L=b+H-f(1)$.
+Substituting $24,27$ gives
+\[
+              \min f(24)=144,\qquad \max f(27)=-65.
+\]
+Exactly one root of each quadratic is in the interval.
+All are irrational by the last two columns. The ratios $L/b$
+are distinct, so the monic polynomials are distinct and
+cannot share an irrational root. Thus the next eigenvalue
+in units of $4\pi^2$ takes the thirty values
+\[
+                    \frac{L-\sqrt{\Delta}}{34b}.
+\]
+
+\pg
+\section{When the first example separates}\label{tail}
+
+Use the same conventions for $a,b,c,d,e,z$, now assigning
+$z=10$ and $11,\ldots,15$ to the five other edges.
+The table gives entries seven through eleven in pairs.
+
+\begin{center}
+\linespread{1.19}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$b$ & $d$ & $c<e$ & $c>e$\\
+\midrule
+11 & 13 & 19 23 29 32 33 & 21 21 30 31 33 \\
+11 & 14 & 17 25 29 32 32 & 21 21 31 32 33 \\
+11 & 15 & 17 25 30 31 31 & 19 23 31 31 33 \\
+\midrule
+12 & 13 & 19 25 27 31 32 & 21 23 28 31 31 \\
+12 & 14 & 17 27 27 31 32 & 21 23 29 31 32 \\
+12 & 15 & 17 27 28 31 31 & 19 25 29 31 31 \\
+\midrule
+13 & 12 & 21 25 27 29 30 & 23 23 28 29 29 \\
+13 & 14 & 17 27 29 29 30 & 23 23 29 30 33 \\
+13 & 15 & 17 28 29 29 29 & 21 25 29 30 33 \\
+\midrule
+14 & 12 & 21 27 27 27 31 & 23 25 27 29 29 \\
+14 & 13 & 19 27 27 29 31 & 23 25 27 30 31 \\
+14 & 15 & 19 27 29 29 29 & 21 27 27 30 31 \\
+\midrule
+15 & 12 & 23 25 27 28 31 & 25 25 25 29 30 \\
+15 & 13 & 21 25 28 29 31 & 25 25 25 30 32 \\
+15 & 14 & 21 25 29 29 30 & 23 25 27 30 32 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take the five smallest numbers among the three values
+for $S=4$ and the twelve for $S=6$. The latter come from
+$(2,-1,-1,0)$ and are $2u+2v-w$ where $u,v$ meet at
+the doubled vertex and $w$ closes their triangle.
+
+All other nonroots lie above 33. At $S=8$ use twice a
+root. At $S=10$ the pattern is $(2,1,-1,-2)$ up to
+permutation, so $Q\ge4\cdot10+2\cdot11+2\cdot12+13-
+2(15+14)=41$. At $S=12$ use $p^2\le9$. At $S\ge14$ use
+$Q\ge5S/2$. Thus the distinct list counts from six to
+eleven pairs are $1,5,13,24,29,30$.
+
+\pg
+\section{Which lists have thirty answers?}\label{classification}
+
+We can characterize equality in the bound with volume
+unspecified. The rule below allows very short vectors.
+Their multiples can enter the list many times before the
+sixth primitive direction appears. A vector is primitive
+if it is not a multiple by an integer greater than one.
+
+\begin{thm}\label{iff}
+A finite list in pairs has thirty isolated completions
+without a volume constraint if and only if it arises by the
+following rule.
+\begin{enumerate}
+\item Take $0<q_1<\cdots<q_6$ satisfying
+\[
+        K=q_1+q_2+q_3+q_4-q_5-q_6>q_6 .
+\]
+\item Sort all the entries
+\[
+           j^2 q_i\le K,\qquad 1\le i\le6,\quad j=1,2,\ldots
+\]
+including repetitions. Take any initial part containing
+\emph{every} entry through $q_6$.
+\end{enumerate}
+The solutions are exactly the thirty edge labelings of
+Section~\ref{ordinary}, up to vertex permutations. At
+least six of them must still agree with each other on
+the next entry.
+\end{thm}
+
+\op{A partial tie}
+Take the labels $9,32,33,34,35,36$.
+Here $K=37$ and two copies of 36 are required, one
+from a primitive pair and one from doubling a shortest
+vector, of square $4\cdot9$. Since the
+latter comes from a known direction, a prefix ending at
+just the first 36 does not force the sixth primitive value.
+This distinction matters for isolation.
+
+
+We first give a lower bound valid on every edge labeling
+at once. Then we show why the extremal count forces the
+edge description in the first place.
+
+\pg
+\subsection*{One bound for every edge labeling}\label{everylabeling}
+
+For the estimate allow repeated labels $0<q_1\le\cdots\le q_6$
+but assume $K>q_6$. Set
+\[
+ M=q_5,\quad h=q_6-M,\quad d_i=M-q_i\ (i\le4),
+ \qquad \eta=K-q_6=M-\sum_{i=1}^4d_i-2h .
+\]
+Put $Q_0(x)=\tfrac12\sum x_i^2$ on the sum-zero space.
+For each edge $e=ij$ write $X_e=x_i x_j$. Assign the
+six labels to the six edges $e_1,\ldots,e_6$ in any order,
+with $\ell_{e_i}=q_i$. The form of Section~\ref{ordinary}
+becomes
+\[
+ Q=\eta Q_0+\sum_{i=1}^4 d_i(Q_0+X_{e_i})
+                    +h(2Q_0-X_{e_6}).
+\]
+Every bracket is nonnegative on real vectors and $\eta>0$.
+In particular all the constructions are positive
+definite.
+
+For integral vectors off the six root lines we have
+$Q_0\ge2$. Moreover, for $e=ij$ of complement $kl$,
+\[
+         Q_0+X_e=x_k^2+x_k x_l+x_l^2\ge1.
+\]
+Indeed it can vanish only on the root line of $ij$.
+Also $2Q_0-X_e\ge3$. This follows from $|X_e|\le Q_0$
+for $Q_0\ge3$, and by the two-plus, two-minus pattern at
+$Q_0=2$. Hence off the root lines
+\[
+            Q\ge 2\eta+\sum d_i+3h=K .
+\]
+
+For distinct labels equality requires $Q_0=2$ and the
+largest two labels on opposite edges. The edges of like
+signs must be precisely these two. Conversely this gives
+one extra pair of square $K$. Exactly six of the thirty
+labelings do this, since for a fixed edge just one of the
+five other edges is opposite it.
+
+\pg
+\subsection*{Why thirty forces the strict inequality}\label{strictineq}
+
+Assume there are thirty isolated classes. Every order must
+supply two distinct isolated answers. Fix an order with $B$
+fifth, and let $q_1,\ldots,q_6$ be its successive greedy
+squares, common to its two answers by Section~\ref{decoder}.
+In particular $G[B]=q_5$. The two rows of $A-C$ and
+$A+B+C$ are outside the five-row span, so each costs at
+least $q_6$. Their sum is
+\[
+        G[A-C]+G[A+B+C]=q_1+q_2+q_3+q_4-q_5.
+\]
+If it were $2q_6$, both squares would be fixed, forcing the
+last inner product as well. Two answers are possible only if
+\[
+                    q_6<K\le q_1+q_2 ,
+\]
+where the second inequality is automatic, as $q_3\le q_5$
+and $q_4\le q_6$.
+
+\op{Reading the primitive values}\label{primvalues}
+The first two greedy squares are exactly the first two
+primitive squares. Indeed a primitive direction is unique
+on its line up to sign. Any primitive vector of square
+strictly below their sum must be a parity cut. Otherwise
+its two midpoints with the cut are independent, since
+two primitive directions on a line coincide up to sign. Their
+combined square is at most the original square, but any
+two independent vectors have combined square at least
+$q_1+q_2$. Thus our six cuts are also the first six
+primitive pairs, up to ties.
+
+This information is common to all rank-six answers.
+Below $Y$ the list gives the primitive entries by removing
+each proper multiple of a smaller primitive pair, with
+multiplicities. Each rank-six answer has at least six
+primitive pairs through $Y$, since its six independent
+cuts are primitive. So the first six primitive squares are
+obtained by taking the first six below $Y$ or filling any
+shortage with $Y$. These values are $q_1,\ldots,q_6$.
+By the same midpoint argument they are cuts in every such
+answer and are independent as rows.
+
+\pg
+\subsection*{Exhaustion and the last observed value}\label{exhaustion}
+
+Fix any order of the five directions. Give them the first
+five squares in that order. In the path construction of
+Section~\ref{unit}, put $q_6$ on the end edge $A+B+C$.
+Alternatively exchange the labels of $A$ and $A+B$ in that
+construction and then change $A$ to $-A-B$. This restores
+the first five squares and puts $q_6$ on $A-C$.
+
+In either construction the only root line outside the
+five-row span starts at $q_6$. Every vector off all root
+lines costs at least $K>q_6$. The two constructions give
+different endpoints since the missing direction in one is
+off the root lines of the other. Section~\ref{bound} shows
+that these exhaust the possibilities, even if further
+observations eliminate an endpoint.
+
+Thus all thirty classes must occur among the edge
+labelings. A repeated label would reduce their number.
+Indeed swapping just two artificially distinguished edges
+is never induced by a vertex permutation (a nonidentity
+permutation of four vertices fixes at most two edges),
+yet for equal labels this swap gives the same form. So the labels are
+distinct.
+
+The common list can extend only through the root multiples
+at $K$, by the extra pair in six classes. It must include
+all copies through $q_6$. Otherwise $Y=q_6$ and the
+observations at $Y$ can all come from multiples of the
+first five roots. The segment between the two endpoints
+then preserves the list as in Section~\ref{least}, contrary
+to isolation.\label{segmentarg}
+
+\op{Converse}
+For a list made by the rule, every edge labeling works.
+The six shortest \emph{primitive} pairs identify the edges,
+even when multiples of a shorter direction occur earlier.
+Any completion must have the first six primitive squares
+shown, since even at $Y=q_6$ the list requires at least one
+primitive copy there. All six give cut rows by $q_6<q_1+q_2$,
+so the bound of thirty counts every completion. The six
+classes with an extra pair at $K$ have identical lists
+through $K$, including at least one entry beyond the
+common prefix. This proves Theorem~\ref{iff}.
+
+\pg
+\subsection*{How many different next values?}
+
+\begin{prop}\label{nextseven}
+After a list attaining thirty without prescribed volume, the
+next pair takes at most seven different values. Seven occur.
+\end{prop}
+\begin{proof}
+Let $S=\sum q_i$. For one labeling let $M_*$ be the largest
+sum of opposite labels. The least square among vectors of
+pattern $(1,1,-1,-1)$ is $S-2M_*$. We show that no other
+vector off the root lines can do as well.
+
+If $Q_0=3$ the pattern is $(2,-1,-1,0)$ up to order and
+sign. Its cost is $2q_i+2q_j-q_l$ on a triangle. Compare
+the pattern $(1,1,-1,-1)$ with the endpoints of edge $l$
+positive. The excess is the sum of three labels less two
+others, hence at least $q_1+q_2+q_3-q_5-q_6=K-q_4>0$.
+
+If $Q_0\ge4$, then $2Q_0-X_e\ge5$ on every edge since
+$X_e<Q_0$ for a nonzero sum-zero vector. There are two
+opposite edges with $Q_0+X_e\ge3$ on both. Indeed if two
+coordinates have magnitude at least two, put one in each
+edge and use $u^2+uv+v^2\ge3u^2/4$ on the complement.
+Otherwise only $(3,-1,-1,-1)$ up to sign and order is
+possible, and any opposite edges work. Take them as the
+like-sign edges of $(1,1,-1,-1)$. Its $Q_0+X_e$ are 3
+on those two and 1 elsewhere. All brackets in the
+decomposition of $Q$ weakly decrease, and $\eta Q_0$
+strictly decreases.
+
+The next entry is therefore $S-2M_*$ capped by the next
+unreported root multiple. For $i=1,2,3$, one of the $i$
+largest labels must have a partner at least $q_i$. Thus
+$M_*\ge\max_{i\le3}(q_i+q_{7-i})$. Only the six pairs
+with index sum above seven can exceed this bound.
+The fifteen matchings of $20,21,25,26,29,31$ give
+$32,38,40,42,44,48,50$ as next values.
+\end{proof}
+
+\pg
+\section{The test at prescribed volume}\label{vtest}
+
+Write $D$ for the prescribed Gram determinant. We first recover
+the matrices by fifteen quadratics. Section~\ref{shortcheck}
+reduces the decision to three comparisons. Start with
+\[
+  0<q_1<\cdots<q_5=M,\qquad
+           \eta=q_1+q_2+q_3+q_4-3M>0.
+\]
+Assign these five numbers to $a,b,c,d,e$ as on
+page~\pageref{unit}, once per order of
+Lemma~\ref{five}. For each order set
+\[
+ P=a+c+d+e-b,\qquad F(z)=\det G(z),
+\]
+where $G(z)$ is the displayed matrix in
+Section~\ref{unit}. Here $z$ is the square of $A+B+C$,
+and $P-z$ that of $A-C$. Replacing $A$ by $-A-B$
+interchanges $a,d$ and reflects $z$ about $P/2$.
+The other generators in Lemma~\ref{five} preserve or
+reflect the same interval.
+
+\begin{thm}\label{viff}
+A list in pairs admits thirty isolated completions with
+determinant $D$ if and only if it can be obtained as follows
+from five numbers as above.
+\begin{enumerate}
+\item In each order require two distinct roots of $F(z)=D$
+in the open interval $(M,P-M)$.
+\item Over all thirty roots take the least value
+$R$ of $\min(z,P-z)$. Sort the numbers
+\[
+             j^2q_i\le R,\qquad 1\le i\le5,\quad j=1,2,\ldots
+\]
+with repetitions. Take any initial part containing
+every entry through $M$.
+\end{enumerate}
+The thirty matrices at these roots give all completions.
+\end{thm}
+
+To test a list, remove proper multiples of earlier primitive
+pairs, consuming known multiples first in a terminal tie.
+The first five remaining values are the only possible
+inputs. If there are too few, the test fails. Section~\ref{strip} gives a shortcut for both tests.
+
+\pg
+\subsection*{The interval of hidden values}
+
+Suppose first that there are thirty isolated answers.
+Section~\ref{bound} forces two per order, all with rank at
+least five. Take the order with $B$ fifth. Both outside
+rows $A+B+C,A-C$ have square at least the fifth value $M$.
+Their sum must exceed $2M$, since there are two distinct
+points on the line. This gives $\eta>0$ and $M<q_1+q_2$.
+
+As in Section~\ref{classification}, the first five primitive
+squares are common to all the isolated answers and are cut
+values. They must be distinct. If two were equal, consider
+two orders exchanging these positions with $B$ in one of
+them. They would be distinct types with the same
+determinant equation on the same line. Together they could
+contribute at most two answers.
+
+\op{Endpoint forms}
+For each order $P-2M\ge\eta>0$.
+At $z=M$ we have the six-edge construction with the
+additional label $M$. At $z=P-M$ we have the same
+construction after swapping $a,d$ and changing $A$ to
+$-A-B$. Both endpoints are positive definite by the
+lower bound of Section~\ref{classification}, with
+sixth square $M$. Their segment is therefore
+positive definite.
+
+In the lower bound just applied,
+$K=\sum_{i=1}^4 q_i-2M=M+\eta$.
+The first five primitive lines are the same at both
+ends. The remaining root line is $A+B+C$ at one end and
+$A-C$ at the other. Hence every primitive pair outside
+these seven named directions costs at least $M+\eta$ at
+both ends and throughout the interval, by affinity in $z$.
+
+\op{A quadratic check}
+The determinant $F$ has leading coefficient $-b/4$. Two
+interior roots exist exactly when the vertex is interior
+and $D$ is strictly above both endpoint values and strictly
+below the vertex value.
+
+\pg
+\subsection*{Why neither root may be an endpoint}
+
+An endpoint marks one of the two edges of value $M$ as
+the last edge of the path construction. Mark the other
+instead. This gives another endpoint with the same form
+up to a vertex permutation. We justify why the two formal
+placements are separate.
+
+Regard the last edge as having a special symbol instead of
+its value. Permutations of the four vertices preserving the
+special edge act on the other five as a group of order four.
+They give a subgroup of the eight permutations of
+Lemma~\ref{five}. A single swap of $A$ with $A+B$ lies
+outside this subgroup, since no vertex permutation swaps
+just two edges. Thus the thirty placements of the six
+distinct symbols up to vertex permutations are exactly
+the two formal endpoints in each of the fifteen orders.
+Exchanging the special symbol with the other label $M$
+changes the placement for the same reason.
+
+If one endpoint were used at determinant $D$, the other
+placement would also solve a determinant equation there.
+Every order already needs both its roots to supply thirty
+classes, so this duplication is impossible. All roots are
+therefore interior.
+
+\op{The first five must be heard}
+If $Y=M$ and the reported copies at $M$ could all be
+supplied by earlier multiples, increase the fifth primitive
+value slightly while keeping the other four fixed. At
+each interior root $F'(z)\ne0$, so $z$ can be adjusted
+continuously to keep the determinant fixed. Every other
+primitive pair stays above $M$ for a small change. The list
+persists and isolation fails. Thus all copies from the
+five lines through $M$ must be reported. If $Y>M$ this
+is automatic.
+
+\pg
+\subsection*{Where the common list ends}
+
+Let $R$ be as in Theorem~\ref{viff}. In an order with
+$b=M$ the interval has length $\eta$. Its two distinct
+roots cannot both be at its midpoint. Hence
+\[
+                         M<R<M+\eta/2 .
+\]
+The first primitive value outside the five lines across
+all thirty matrices is therefore $R$. Some matrix has no
+such pair at $R$. To see this, write
+\[
+       4F(z)=-bz^2+Lz-H_0 .
+\]
+Expanding the matrix in Section~\ref{unit} gives
+\[
+                 L-bP=(d-a)(e-c)\ne0 .
+\]
+In a single order the two roots have sum $L/b\ne P$.
+They are not reflections, so the two values of
+$\min(z,P-z)$ are different. In particular, in the order
+attaining the least value $R$ the other solution does
+not attain it.
+
+These lists differ at $R$ once all copies due to
+multiples on the five lines are used up. This proves
+the necessary upper limit on the common list.
+
+\op{Sufficiency}
+Conversely, the interval test gives thirty solutions
+with the specified prefix. The first five primitive values
+are distinct and carried by precisely the five lines in
+Lemma~\ref{five}. Any isometry must therefore respect their
+ordered type. Within one labeled type, a linear map fixing
+these five lines as sign pairs must be $\pm I$, since it
+fixes $A,B,C$ up to signs and the two sums force all three
+signs equal. Thus different roots give inequivalent forms.
+Any completion must have the same first five primitive
+values, hence rank at least five because $M<q_1+q_2$.
+The two-per-order bound counts all of them. This proves
+Theorem~\ref{viff}.
+
+\pg
+\section{A test with three comparisons}\label{shortcheck}
+
+The fifteen quadratics of Theorem~\ref{viff} give all
+the matrices. Three comparisons decide whether thirty answers
+exist, without constructing the matrices.
+
+Retain the five increasing primitive labels and the rule
+for multiples through the last reported value $Y\ge M=q_5$.
+Write $S=\sum_{i=1}^5q_i$, $\eta=S-4M$ and
+\[
+ H(u,v,w)=2uv+2vw+2wu-u^2-v^2-w^2 .
+\]
+An order will be written $b\,;\,ad\mid ce$, with the
+smaller label first in each of the two pairs. For it set
+\[
+\begin{aligned}
+ g&=(d-a)(e-c),&
+ T&=\frac{S-2b-g/b}{2},\\[3pt]
+ U&=\frac{H(b,a,d)H(b,c,e)}{16b},&
+ L(Y)&=U-\frac b4(T-Y)^2 .
+\end{aligned}
+\]
+Subscripts give the indices of the labels. Define
+\[
+      T_* = T_{5\,;\,13\mid24},\quad
+      U_* = U_{5\,;\,14\mid23},\quad
+      L_*(Y)=L_{1\,;\,23\mid45}(Y).
+\]
+\begin{thm}\label{three}
+For the five labels and their multiples as in
+Theorem~\ref{viff}, thirty isolated answers exist at
+determinant $D$ if and only if
+\[
+        Y<T_*,\qquad D<U_*,\qquad
+        \begin{cases}
+         D>L_*(Y) & Y=M,\\
+         D\ge L_*(Y) & Y>M .
+        \end{cases}
+\]
+\end{thm}
+
+For example, take the five labels $19,20,21,22,23$ and
+stop at $23$. Here $T_*>23$ and the determinant range is
+\[
+              19129/4<D<114243/23 ,
+\]
+which includes $17^3$. Only the first test $Y<T_*$
+is needed to ensure $\eta>0$.
+
+\op{Why the first comparison matters}
+Take $79,81,154,155,156$ at $Y=156$. The determinant
+bounds alone would allow
+\[
+             750209<D<117039055/156,
+\]
+including $750210$. Yet $T_*=7213/52<156$. The vertex
+for that order lies outside the permitted interval, so
+no determinant gives thirty answers.
+
+\pg
+\subsection*{The centers and the upper bound}
+
+\op{One order}
+From the matrix in Section~\ref{unit}, completing the square
+gives $F(z)=U-b(P-z-T)^2/4$, with $P=S-2b$.
+The vertex is $P-T>P/2$, so the nearer end of
+$[Y,P-Y]$ is $P-Y$ whenever $T>Y$.
+Thus the two distinct roots lie in that interval
+precisely when $Y<T$, $D<U$ and $D\ge L(Y)$. In fact
+their distance from the vertex is $2\sqrt{(U-D)/b}$,
+and it may not exceed $T-Y$. At $Y=M$ we must exclude
+both endpoints, hence the strict lower test. We now find the most
+restrictive order in each comparison.
+
+\op{Smallest $T$}
+We may assume $\eta>0$. If this fails, $T_*<M$ and
+both criteria fail.
+The largest gap among labels other than $b$ is at most
+$M-q_2<q_1$ if $b=q_1$, and at most $M-q_1<q_2$
+otherwise. Both follow from $M<q_1+q_2$.
+Increase $b$ to $M$ by exchanging their positions.
+The new product $g'$ satisfies $g-g'\le(M-b)M$
+by the triangle inequality. Also $g<bM$. For $b<M$,
+\[
+  \frac gb-\frac{g'}M
+    =\frac{g(M-b)}{bM}+\frac{g-g'}M<2(M-b).
+\]
+Thus $T$ decreases. For $b=M$ the largest product of
+the two gaps is $(q_3-q_1)(q_4-q_2)$, by comparing
+the three pairings. This gives $T_*$.
+
+\op{Smallest $U$, first step}
+For the same exchange, suppose the two labels $b,M$
+occur in the triangle with third label $u$ and the
+other pair is $v,w$. The old upper bound minus the new is
+\[
+  \frac{H(b,M,u)}{16}(M-b)
+            \left(1-\frac{(v-w)^2}{bM}\right)>0 .
+\]
+Indeed every triangle has largest squared side less
+than the sum of the other two, so all its Heron factors
+$H$ are positive. We may again fix $b=M$.
+
+\pg
+\subsection*{The remaining comparisons}
+
+\op{Three upper bounds}
+Write $U_{ij}$ for the upper bound with $b=M$ and the
+pair $q_i,q_j$. Put $g_{ij}=|q_i-q_j|\,|q_k-q_l|$ for
+the other pair $k,l$. Factoring differences gives
+\[
+\begin{aligned}
+16M(U_{12}-U_{14})&=g_{13}(2M\eta+g_{12}-g_{14}),\\
+16M(U_{13}-U_{14})&=g_{12}(2M\eta+g_{13}+g_{14}).
+\end{aligned}
+\]
+Both are positive since $T_*>Y\ge M$ gives
+$M\eta>g_{13}>g_{14}$. Thus $U_{14}=U_*$ is the
+smallest upper bound.
+
+\op{The lower bound is a volume problem}
+Consider the six edge labels $q_1,\ldots,q_5,Y$.
+Here the labels are \emph{squares}. By the endpoint
+argument of Section~\ref{vtest}, using the two values
+$Y,P-Y$ in each order gives precisely the thirty formal labelings. The Gram determinant
+is thirty-six times the squared volume of the tetrahedron. Both endpoints lie on the positive definite segment
+of Section~\ref{vtest}. The larger determinant is $L(Y)$.
+We seek the greatest determinant over all labelings.
+
+Separate the labels into three opposite pairs, with sums
+$s_i$ and nonnegative differences $h_i$. Set
+$w_i=\sum s_j-2s_i$. For each pairing the two possible
+determinants are
+\begin{equation}\label{plusminus}
+ \frac1{16}\left(w_1w_2w_3-\sum_i w_i h_i^2
+                                  \ \pm\ 2h_1h_2h_3\right).
+\end{equation}
+Indeed take coordinates $x_1+x_j$ for $j=2,3,4$ on
+the sum-zero lattice. Its image has index two in $\Z^3$.
+The six roots become the directions with two entries
+$\pm1$ and a zero. Four times the Gram matrix in the new
+coordinates has diagonal $w_i$ and off-diagonal entries
+$\pm h_i$. Expanding and restoring the index gives
+\eqref{plusminus}. Interchanging the labels of one pair
+changes the sign of the product.
+
+\pg
+\subsection*{How to arrange the six edges}
+
+Fix one opposite pair $u\le v$ and sort the remaining
+labels as $i\le j\le l\le m$. Denote the plus choices
+in \eqref{plusminus} by $D_1,D_2,D_3$ for the three pairings
+\[
+          ij\mid lm,\qquad il\mid jm,\qquad im\mid jl.
+\]
+Direct substitution gives, with $W=i+j+l+m$,
+\[
+\begin{aligned}
+4(D_2-D_1)&=(m-i)(l-j)(W-2u-v),\\
+4(D_3-D_2)&=(j-i)(m-l)(W-u-2v).
+\end{aligned}
+\]
+The last factors are at least $S-2M-2Y>0$, since
+$Y<T_*$. Thus pairing extremes together never decreases
+the larger determinant. Apply this to the two pairs
+containing the largest and smallest labels, if they are
+separate, and then to the four remaining labels.
+The maximum has opposite pairs
+\[
+              (q_1,Y),\quad(q_2,M),\quad(q_3,q_4).
+\]
+Use order $1\,;\,23\mid45$ at $z=P-Y$. The vertices
+$0,A,-B,C$ give these pairs, with square $Y$ on $A-C$. Substituting the above sums and gaps into the
+plus sign in \eqref{plusminus} gives
+\[
+ U_{1\,;\,23\mid45}-\tfrac14 q_1(T_{1\,;\,23\mid45}-Y)^2.
+\]
+Thus the maximum is $L_*(Y)$, proving Theorem~\ref{three}.
+At $Y=M$ the label $M$ occurs twice, and the order
+$2\,;\,13\mid45$ attains the same maximum.
+
+\opq{Which answer departs first?}
+At the common limit $R>M$ of Theorem~\ref{viff}, all
+roots still lie in $[R,P-R]$. At least one touches an
+end. Hence $D=L_*(R)$ and
+\[
+  R=T_{1\,;\,23\mid45}
+       -2\sqrt{(U_{1\,;\,23\mid45}-D)/q_1}.
+\]
+All six labels are now distinct. Both rearrangement
+steps are strict whenever they change the pairing and
+the two signs in \eqref{plusminus} differ. Exactly one
+answer therefore supplies the first extra pair at $R$.
+
+\pg
+\section{How to read a long list}\label{strip}
+
+\begin{prop}\label{extract}
+In a list attaining thirty all proper multiples come from
+the shortest pair. Beyond the last required primitive value
+there can be at most one further entry.
+\end{prop}
+\begin{proof}
+In the first problem $K\le q_1+q_2$. In the second,
+$\eta\le q_1$, so $R<M+q_1/2$ and $M<q_1+q_2$.
+Both cutoffs are below $4q_2$ and less than $q_1$ above
+the last required primitive value. Consecutive terms $j^2q_1$ on
+the shortest line differ by at least $3q_1$.
+\end{proof}
+
+\op{A direct test}
+Let $r$ be six without a volume constraint and five
+otherwise. For a list of $m\ge r$ pairs let $h=m-r+1$,
+and write $q_1$ for the first entry. Strike out one copy of
+each of
+\[
+                    4q_1,\ 9q_1,\ \ldots,\ h^2q_1
+\]
+with nothing to strike out if $h=1$. Use integer multipliers
+only. For example, $50/18=(5/3)^2$ does not make 50
+a square on the primitive line beginning at 18. A missing copy
+rules out thirty. Require the $r$ remaining labels to be
+distinct, increasing and to satisfy
+$(h+1)^2q_1>q_r$. This strict test enforces completeness
+through $q_r$. Now check $K>q_6$ and $Y\le K$ in the
+first problem, or use Theorem~\ref{three} in the second.
+Those tests bound every entry and exclude multiples of all
+other lines. This proves sufficiency as well as necessity.
+
+\op{An included endpoint}
+For $26,100,101,102,103,104$ at prescribed determinant,
+the last entry is $4\cdot26$. The five remaining labels
+end at $M=103$, so $Y=104>M$. Substitution gives
+\[
+                  186524\le D<76859117/412 .
+\]
+At $D=186524$ the thirty solutions share the first 104.
+The very next pair is a second 104 in exactly one solution.
+An arbitrarily small decrease in $D$ loses the count of
+thirty even if the list stops at the first 104.
+
+\pg
+\section{Every longer list length occurs}\label{all}
+
+\begin{prop}
+For each $N\ge11$ there is a list of $N$ positive
+eigenvalues with exactly thirty completions without
+a volume constraint. For every prescribed volume the same
+is true for each $N\ge9$.
+\end{prop}
+
+\begin{proof}
+Write $m=\lceil N/2\rceil$. Let $r=6$ in the first
+problem and $r=5$ in the second. Put $j=m-r+1$ and fix
+\[
+            1/(j+1)^2<q_1<1/j^2 .
+\]
+Choose the other $r-1$ values distinct, increasing and
+sufficiently close to one, with $q_r=1$. Then the list
+through 1 has $j$ entries from the
+first line and one each from the other $r-1$ lines,
+as required. All strict linear inequalities on the labels
+in our two tests hold, since their margins $K-q_6$ and
+$\eta$ tend to $q_1>0$ in their respective problems.
+
+In the first problem Theorem~\ref{iff} finishes the proof.
+For prescribed volume first consider the limiting data
+$q_2=\cdots=q_5=1$. In each order the two endpoint forms
+have just one exceptional edge, of value $q_1$. They are
+all isometric, so their determinants have one common value.
+Each of the fifteen determinant quadratics is strictly
+concave on a nontrivial interval with equal endpoint
+values. Fix a determinant strictly between this common value
+and the least of the fifteen maxima.
+
+Both roots remain interior for all sufficiently small
+perturbations of the five inputs, by continuity. Thus
+we may use the distinct choices above in
+Theorem~\ref{viff}. Scale all forms together to give
+the requested volume. The pair count is unaffected and an
+odd $N$ ends halfway through the final pair.
+\end{proof}
+
+\pg
+\section{How one observation divides the thirty answers}\label{splits}
+
+Continue without a volume constraint. Group the thirty
+answers by their next value in pairs, from smallest to
+largest. For example, a split of $6,24$ means six answers
+give the smaller value and the other twenty-four give
+the larger one. These are counts of tori.
+
+\begin{prop}
+There are exactly seventeen possible ordered lists of group
+sizes. If the next root multiple comes strictly after the first
+new direction in every answer, exactly eleven lists are possible. In that case there
+are five to seven groups, none larger than ten.
+\end{prop}
+
+\op{Counting opposite pairs}
+By Proposition~\ref{nextseven} the next square is the smaller
+of $S-2M_*$ and the next unused multiple on a root line.
+Each matching of the six labels into three opposite pairs
+occurs twice. To count matchings with $M_*\le t$, put
+\[
+       j_i=\#\{k<i:q_k+q_i\le t\}.
+\]
+If $t<q_3+q_4$, each of the last three labels can be
+paired only with the first two, so the count is zero. Otherwise the number of matchings is
+\[
+                        j_6\max(0,j_5-1).
+\]
+Indeed choose a partner for $6$. If it is $5$, all three
+remaining matchings work and $j_5=4$. Otherwise that choice
+uses one partner of $5$. After pairing $5$ the last two
+labels sum to at most $q_3+q_4$.
+
+\op{The possible counts}
+Follow the positive counts as $t$ increases, keeping only
+changes. Write $i=j_6$ and $j=j_5-1$. At the first positive
+count one of $i,j$ is one. Otherwise $q_2+q_6$ and $q_3+q_5$
+are both at most $t$, so all three thresholds
+$q_1+q_6,q_2+q_5,q_3+q_4$ were passed strictly earlier.
+Also $i\le2$ at the start, since $q_3+q_6$ exceeds all
+three thresholds.
+
+Each step increases $i$, $j$ or both by one. The path
+visits $(3,3)$ before its last two steps to $(4,3)$ and
+$(5,3)$, since $q_4+q_6$ exceeds both $q_3+q_6$ and
+$q_4+q_5$.
+
+\pg
+\subsection*{The seventeen lists}
+
+The distinct positive products $ij$ end in $9,12,15$.
+The product $3$ can only be the state $(1,3)$. Indeed
+$i=3$ means $q_3+q_6\le t$, so $q_3+q_5<t$ and $j\ge2$.
+Read backwards.
+Immediately before $9$ comes $4$ or $6$. Before $6$ comes
+$2,3$ or $4$. Before $4$ comes $1$ or $2$. Before $3$
+can come only $2$, and before $2$ only $1$. We can start
+at $1,2$ or $3$. This gives eleven lists of products.
+Take successive differences starting at zero, double them
+and reverse the order to arrange the squares increasingly.
+
+A root multiple can merge a final string of consecutive
+values into one, also when the multiple ties a new value.
+Equivalently we may drop any initial products. The only
+additional patterns start at $4,6,9,12$ or $15$.
+There are two continuations from $4$ and one each from
+the other four choices.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Given squares & Possible next squares & Group sizes\\
+\midrule
+% BEGIN FREQUENCIES
+$13,16,17,18,19,22$ & $23,25,27,29,31,33,35$ & $6,6,6,6,2,2,2$ \\
+$15,16,18,20,22,23$ & $24,28,30,32,34,36,38$ & $6,6,6,4,4,2,2$ \\
+$13,14,16,17,19,20$ & $21,25,27,29,31,33$ & $6,6,10,4,2,2$ \\
+$11,13,14,15,16,18$ & $19,21,23,25,27,29$ & $6,6,6,8,2,2$ \\
+$11,12,13,15,16,17$ & $18,20,22,24,26,28$ & $6,6,6,4,6,2$ \\
+$9,10,11,12,13,14$ & $15,17,19,21,23$ & $6,6,10,6,2$ \\
+$13,15,16,17,18,21$ & $22,24,26,28,30,32$ & $6,6,6,6,2,4$ \\
+$12,13,15,17,18,19$ & $20,22,24,26,28,30$ & $6,6,6,4,4,4$ \\
+$10,11,13,14,15,16$ & $17,19,21,23,25$ & $6,6,10,4,4$ \\
+$11,12,13,14,15,17$ & $18,20,22,24,26$ & $6,6,6,8,4$ \\
+$13,14,15,16,17,20$ & $21,23,25,27,29$ & $6,6,6,6,6$ \\
+\midrule
+$11,30,31,33,34,35$ & $36,38,40,42,44$ & $6,6,6,4,8$ \\
+$9,25,26,27,28,29$ & $30,32,34,36$ & $6,6,10,8$ \\
+$11,32,33,34,35,37$ & $38,40,42,44$ & $6,6,6,12$ \\
+$9,27,28,29,30,31$ & $32,34,36$ & $6,6,18$ \\
+$9,29,30,31,32,33$ & $34,36$ & $6,24$ \\
+$9,31,32,33,34,35$ & $36$ & $30$ \\
+% END FREQUENCIES
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each row $K>q_6$ and $4q_1>q_6$. Thus the six given
+squares suffice, and the next multiple is $4q_1$.
+It exceeds every new value in the first eleven rows.
+The counting formula verifies the table by hand.
+The program \texttt{frequencies.py} also computes the next
+square directly on each of the $510$ tori.
+\pg
+\section{The next pair at every length}\label{atlength}
+
+Count measurements in pairs. After $m$ pairs the next
+new observation is at position $2m+1$. If only $2m-1$
+entries were supplied, position $2m$ is already determined.
+
+\begin{thm}\label{everypattern}
+Without a volume constraint all seventeen lists in
+Section~\ref{splits} occur for each $m\ge6$. With any
+prescribed volume, for each $m\ge5$ the next pair can
+divide the thirty answers into any number of groups
+from one to thirty. In the latter construction only the
+group with the largest next value need contain more
+than one answer.
+\end{thm}
+
+\op{Six templates without prescribed volume}
+Put $h=m-5$, $C=17(h+1)^2$. For a row of the table
+set $r=2+b+d$, $x=C-17+j$ with $-r\le j\le r$
+integral. Use the six labels
+\[
+             17,\ x,\ x+1,\ x+1+b,\ x+2+b,\ x+r.
+\]
+The list through $x+r$ has the first $h$ squares on the
+shortest line and the other five labels, since
+$17h^2<x$ and $x+r<C<4x$. Also $K=C+j-r>x+r$ as
+$2r<17$. Theorem~\ref{iff} applies.
+
+Since $17+x+r<2x$, the largest opposite sum never
+uses 17. Its least possible
+value is $2x+2+b$ by pairing extremes, and its greatest is
+$2x+2+b+r$. Thus the first new squares range from
+$C+j-r$ to $C+j+r$. The cumulative counts of matchings
+in increasing order of the largest sum follow from
+Section~\ref{splits}. Each row ends in $9,12,15$.
+\begin{center}
+\begin{tabular}{ccc@{\qquad}ccc}
+\toprule
+$b$&$d$&Before 9&$b$&$d$&Before 9\\
+\midrule
+% BEGIN TEMPLATES
+1&1&$1,4$&2&1&$1,4,6$\\
+1&2&$1,2,6$&2&2&$1,2,4$\\
+1&3&$1,2,3,6$&3&2&$1,2,4,6$\\
+% END TEMPLATES
+\bottomrule
+\end{tabular}
+\end{center}
+Increasing $j$ by one adds one to all new squares and
+leaves $C$ fixed. As the squares are integers, taking their
+minimum with $C$ realizes every nonempty suffix of every
+row, including the common ending. These give all seventeen
+lists.
+
+\pg
+\subsection*{Putting a known multiple near the unknown square}
+
+Prescribe the volume. We first allow a common determinant
+$D$ to vary and rescale at the end. Put $h=m-4$, $q_1=1$,
+$C=(h+1)^2$ and $M_0=C-1/16$. Take $q_2<\dots<q_5=M$
+close to $M_0$. The first $m$ pairs come from the five
+lines through $M$, and their next multiple is $C$.
+Here $h^2<q_2$, $M<C<4q_2$ and $C<M+\eta$.
+
+Use both orientations of each order from Section~\ref{vtest},
+so that $z$ and $P-z$ exchange roles. We have thirty
+quadratics $F$ indexed by placements of the six symbols
+on a tetrahedron up to vertex permutations. At the limit
+$q_2=\dots=q_5=M_0$ the endpoint determinants have a
+common value $E$ as in Section~\ref{all}, and
+\[
+      F(M_0+t)=E+\tfrac14 b t(P-2M_0-t).
+\]
+The pair $(b,P-2M_0)$ is $(1,2M_0-1)$ or $(M_0,1)$.
+Consequently \emph{every} $F(C)$ lies strictly between
+$E$ and $E+M_0/16$, the least midpoint determinant.
+Indeed the gain at $t=1/16$ is positive and less than
+$2M_0/64$. These strict comparisons persist for nearby labels. Thus
+there is an open interval containing all thirty $F(C)$
+above all endpoint values and below all $F(P/2)$.
+Also $C<P/2$ in every order.
+
+\op{Thirty different thresholds}
+We can make the $F(C)$ distinct. In the expansion of
+$4F$ the coefficient of $u^2v$ is $-1$ for opposite
+edges and zero otherwise. Products of three distinct
+edges have coefficients $-1,0,1$ respectively for a
+triangle, a star and a path. There are no cubes. Thus
+the formal polynomial recovers the four stars, hence
+all incidences up to vertex permutation.
+
+Substituting $z=Cq_1$ preserves distinctness. For each
+fixed monomial in the other four labels, its coefficient
+after setting $q_1=1$ is a sum of powers of the integer
+$C\ge4$ with digits in $\{-1,0,1\}$. Reduction modulo
+$C$ and division recover these digits. Homogeneity
+recovers the exponent of $q_1$. We may therefore avoid
+the finitely many proper polynomial zero sets in our
+open set of four labels.
+
+\pg
+\subsection*{Crossing the thirty thresholds}
+
+For $D$ in the interval just constructed, apply
+Theorem~\ref{viff}. Each oriented quadratic has one
+root $z$ between $M$ and $P/2$. Reversing orientation
+accounts for its other solution. Indeed $F(P/2)>D$ places the roots
+on opposite sides of $P/2$.
+
+The next square is precisely $\min(z,C)$. Indeed
+$P-z>P/2>C$, and the remaining primitive directions
+cost at least $M+\eta>C$ by the endpoint argument of
+Section~\ref{vtest}. Since $F(M)<D<F(P/2)$,
+the new square $z$ lies below $C$ exactly when $D<F(C)$.
+
+Two different quadratics can yield the same $z$ at
+only finitely many $D$, since their difference is
+nonzero at $C$. Avoid these finitely many determinants
+and the thresholds themselves. After crossing $k$ of
+the thirty thresholds, $k$ answers give $C$ and the
+others give distinct smaller values. Both $k=0$ and $k=1$
+give thirty groups, and each $k\ge1$ gives $31-k$. This
+realizes all group counts from thirty to one.
+
+Finally, multiplying all Grams by $(D_*/D)^{1/3}$
+gives the prescribed determinant $D_*>0$ and preserves
+the grouping. This proves Theorem~\ref{everypattern}.
+\hfill$\square$
+
+\op{An example with seven groups}
+Take $54,209,210,211,212$ and $D=1\,660\,000$.
+The next known multiple is 216. At that argument
+the thirty values of $4F$ split around $4D$ as follows.
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Count & Range of $4F(216)$\\
+\midrule
+% BEGIN THRESHOLDS
+24 & $6605016$ to $6634796$\\
+6 & $6669304$ to $6671376$\\
+% END THRESHOLDS
+\bottomrule
+\end{tabular}
+\end{center}
+The first group gives 216. The other six give six different
+smaller squares. Here the greatest endpoint and least
+midpoint values of $4F$ are $6593620$ and $6692956$.
+
+For a direct check of separation write two polynomials
+$4F(z)-4D$ as $az^2+bz+c$ and $dz^2+ez+f$. A common
+root would imply
+\[
+             (af-cd)^2=(ae-bd)(bf-ce).
+\]
+This follows by eliminating the squared and constant
+terms. The program \texttt{lengths.py} checks the table
+and rules out equality for each pair using integers.
+
+\pg
+\section*{Why twenty-seven comes next}\label{second}
+
+Without a volume constraint the largest number of
+isolated answers below thirty is twenty-seven.
+
+Suppose there are at least twenty-eight. One of the
+three orders putting $B$ fifth gives two answers,
+since $12\cdot2+3=27$.
+This alone gives $K>q_6$ in the argument on
+page~\pageref{strictineq}. The recovery and endpoint arguments on
+pages~\pageref{primvalues}--\pageref{exhaustion} therefore put every isolated answer among
+the thirty formal edge labelings. Repeated labels would
+identify them in pairs, leaving at most fifteen, since swapping two edge symbols
+is never induced by a vertex permutation.
+
+For distinct labels the first difference among the
+thirty occurs at $K$. Exactly six have an extra pair there. A list distinguishing
+these groups leaves at most twenty-four. One ending
+before the sixth primitive pair is required cannot
+isolate the endpoints, by the segment argument on
+page~\pageref{segmentarg}. All thirty must therefore occur, and the list then arises
+by the rule of Theorem~\ref{iff}.
+
+\op{Attaining twenty-seven}
+Take the list $10,11,12,13,14,16$, for which $K=q_6=16$.
+Since $16<10+11$ and no proper multiple intervenes,
+every completion has these six primitive squares as
+its first six cut values, allowing ties at the end.
+For an order in which $B$ has label $b$, the two outside
+squares $z,60-2b-z$ are at least $16$. The constructions
+on page~\pageref{exhaustion} realize both endpoints. Indeed on
+page~\pageref{everylabeling}
+the four positive $d_i$ multiply forms with distinct
+root lines as kernels. Thus the form stays positive
+definite at $\eta=0$ and the off-root bound $K$
+still holds. Every outside row has nonzero slope,
+so none attains $16$ in the interior.
+
+The endpoints coincide precisely when $b=14$.
+The five shortest primitive lines determine the order.
+Their individual stabilizers intersect in $\{\pm I\}$.
+These are all the completions. There are finitely many, so
+each is isolated, and we obtain exactly $3+12\cdot2=27$
+distinct isolated answers.
+
+\op{With prescribed volume}
+For $19,20,21,22,23$ at $D=114243/23=U_*$ there
+are twenty-nine. Indeed $T_*>23$ and $L_*(23)<D$.
+The strict upper comparisons in Section~\ref{shortcheck}
+give one double root and fourteen pairs of distinct
+roots, all interior. As in Theorem~\ref{viff} every
+completion has rank at least five, so there are finitely many
+and the double root is isolated as well. The five labeled lines again
+determine the order and allow only $\pm I$, so all
+twenty-nine answers are distinct.
+
+\pg
+\section*{Scope and verification}
+
+The number $6!/4!=30$ also counts the possible
+assignments of distinct lengths to tetrahedral edges up
+to relabeling the vertices \cite[Section~6]{WD}. In the
+spectral problem we must first justify the reduction to
+edges, including for arbitrary real metrics, unknown
+directions and partial ties.
+
+There is a difference between isolation and measuring
+enough values to identify a particular torus. The earlier
+article \cite{Cut} concerns the latter question at thresholds
+specified by successive minima. Here the input is a fixed
+number of positive observations, with multiplicities.
+
+\op{Reading one row}
+In the volume-one table take $b=19,d=21,c<e$. This
+gives $(a,b,c,d,e)=(20,19,22,21,23)$ and
+$f(z)=19z^2-1274z+19795$. Its values at $24,27$ are
+$163,-752$. The smaller root divided by 17 supplies
+the next pair in the scaled spectrum.
+
+The programs check finite data in exact arithmetic: the
+first two tables by edge formulas and by enumerating
+vectors (\texttt{edges.py}, \texttt{lattice.py}), the three
+comparisons against the fifteen quadratics
+(\texttt{crosscheck.py}) and the examples of
+Sections~\ref{splits} and~\ref{atlength}
+(\texttt{frequencies.py}, \texttt{lengths.py}).
+\texttt{recognize.py} applies the test of
+Section~\ref{strip} to exact rational lists and gives all
+thirty forms when it succeeds. A negative answer does not
+count the solutions. All theorems are proved in the text
+without software.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Cut}
+bigjokker.
+\emph{Sharp length cutoffs for ternary lattices}.
+Version 1.0.0 (2026). \doi{10.5281/zenodo.25620599}.
+
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane.
+\emph{Low-dimensional lattices. VI. Voronoi reduction of
+three-dimensional lattices}.
+Proc. R. Soc. Lond. A \textbf{436} (1992), 55--68.
+\doi{10.1098/rspa.1992.0004}.
+
+\bibitem{NRR}
+E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bulletin of the American Mathematical Society \textbf{60}
+(2023), 39--83. \doi{10.1090/bull/1770}.
+
+\bibitem{WD}
+K. Wirth and A. S. Dreiding.
+\emph{Edge lengths determining tetrahedrons}.
+Elemente der Mathematik \textbf{64} (2009), 160--170.
+\doi{10.4171/EM/129}.
+\end{thebibliography}
+\endgroup
+
+\op{Disclosure}
+The author used AI assistance in research, proof
+development, programming, writing and testing. Review was
+internal and AI-assisted. There is no independent human
+referee report.
+\end{document}

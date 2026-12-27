@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper title, author and version. Programs for checking the tables and recognizing maximal lists accompany the paper."
+title: "Thirty completions of a finite spectrum in dimension three"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "A finite initial list of positive eigenvalues of a flat three-torus has at most thirty isolated completions, with or without prescribed volume. Both bounds are attained for all list lengths starting at eleven and nine respectively. The paper characterizes every list attaining thirty, covers incomplete ties and gives exact examples. At each eligible list length, the next antipodal pair can divide the thirty answers in seventeen ways when the volume is unspecified. With volume given, every number of groups from one to thirty occurs. Without prescribed volume the largest number of isolated completions below thirty is twenty-seven; with a prescribed determinant twenty-nine occurs. Programs check the tables and test rational lists. AI systems assisted with the research, writing, programming and internal review. There is no independent human referee report."
+keywords:
+  - "flat tori"
+  - "inverse spectral geometry"
+  - "quadratic forms"
+  - "spectral multiplicity"
+  - "finite spectra"
+preferred-citation:
+  type: unpublished
+  title: "Thirty completions of a finite spectrum in dimension three"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"
